@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-GODO DIGITAL V3</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #13131a;
+            --surface2: #1a1a24;
+            --border: #252535;
+            --text: #e0e0e0;
+            --text2: #a0a0b0;
+            --accent: #7c5cfc;
+            --accent2: #5b3de8;
+            --accent-glow: rgba(124, 92, 252, 0.3);
+            --red: #e74c3c;
+            --green: #2ecc71;
+            --gold: #f0a500;
+            --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --navbar-height: 68px;
+            --header-height: 56px;
+        }
+
+        .theme-blue {
+            --accent: #4d8af0;
+            --accent2: #3570d8;
+            --accent-glow: rgba(77, 138, 240, 0.3);
+        }
+        .theme-green {
+            --accent: #2ecc71;
+            --accent2: #25a35a;
+            --accent-glow: rgba(46, 204, 113, 0.3);
+        }
+        .theme-orange {
+            --accent: #f39c12;
+            --accent2: #d68910;
+            --accent-glow: rgba(243, 156, 18, 0.3);
+        }
+        .theme-red {
+            --accent: #e74c3c;
+            --accent2: #c0392b;
+            --accent-glow: rgba(231, 76, 60, 0.3);
+        }
+        .theme-pink {
+            --accent: #e91e90;
+            --accent2: #c0156f;
+            --accent-glow: rgba(233, 30, 144, 0.3);
+        }
+        .theme-cyan {
+            --accent: #00bcd4;
+            --accent2: #0097a7;
+            --accent-glow: rgba(0, 188, 212, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: calc(var(--navbar-height) + 20px);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow-x: hidden;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: -200px;
+            width: 600px;
+            height: 600px;
+            background: var(--accent-glow);
+            border-radius: 50%;
+            filter: blur(180px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+            transition: background var(--transition);
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--header-height);
+            transition: all var(--transition);
+        }
+        .header .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .header .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            color: #fff;
+            letter-spacing: -1px;
+            box-shadow: 0 0 20px var(--accent-glow);
+            transition: all var(--transition);
+        }
+        .header .store-name {
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+            color: #fff;
+            transition: all var(--transition);
+        }
+        .btn-settings {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            position: relative;
+        }
+        .btn-settings:hover {
+            background: var(--border);
+            border-color: var(--accent);
+        }
+        .btn-settings:active {
+            transform: scale(0.92);
+        }
+        .dot-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 5px);
+            grid-template-rows: repeat(3, 5px);
+            gap: 3px;
+        }
+        .dot-grid span {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--text2);
+            display: block;
+            transition: all var(--transition);
+        }
+        .btn-settings:hover .dot-grid span {
+            background: #fff;
+        }
+
+        .section {
+            display: none;
+            padding: 16px;
+            position: relative;
+            z-index: 1;
+            animation: fadeSlideIn 0.35s ease;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: 0.2px;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+        }
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 6px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--accent-glow);
+        }
+        .card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+            letter-spacing: 0.2px;
+        }
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 12px 0;
+        }
+        .features li {
+            font-size: 13px;
+            color: var(--text2);
+            padding: 3px 0 3px 16px;
+            position: relative;
+            letter-spacing: 0.1px;
+        }
+        .features li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.7;
+        }
+        .price-tag {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--gold);
+            background: rgba(240, 165, 0, 0.1);
+            padding: 5px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+            margin-bottom: 8px;
+        }
+        .discount-badge {
+            display: inline-block;
+            background: var(--green);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-left: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 22px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+            transition: all var(--transition);
+            text-decoration: none;
+            text-align: center;
+            color: #fff;
+            background: var(--accent);
+            box-shadow: 0 4px 16px var(--accent-glow);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn:hover {
+            background: var(--accent2);
+            box-shadow: 0 6px 24px var(--accent-glow);
+            transform: translateY(-1px);
+        }
+        .btn:active {
+            transform: scale(0.95);
+            transition: 0.1s;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            box-shadow: none;
+            color: var(--accent);
+        }
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-sm {
+            padding: 7px 14px;
+            font-size: 11px;
+            border-radius: 18px;
+        }
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        .navbar {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+            display: flex;
+            gap: 6px;
+            background: rgba(20, 20, 30, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 6px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            transition: all var(--transition);
+        }
+        .navbar button {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+            padding: 10px 16px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+            transition: all var(--transition);
+            white-space: nowrap;
+            position: relative;
+        }
+        .navbar button.active {
+            color: #fff;
+            background: var(--accent);
+            box-shadow: 0 4px 16px var(--accent-glow);
+        }
+        .navbar button:hover:not(.active) {
+            color: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .navbar button:active {
+            transform: scale(0.93);
+        }
+        .navbar.member-nav {
+            width: 90%;
+            max-width: 420px;
+            justify-content: center;
+            gap: 4px;
+        }
+        .navbar.member-nav button {
+            flex: 1;
+            padding: 12px 8px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease;
+        }
+        .modal-overlay.hidden { display: none; }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+            animation: modalSlide 0.3s ease;
+        }
+        @keyframes modalSlide {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-panel h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #fff;
+            letter-spacing: 0.3px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            z-index: 10;
+        }
+        .close-btn:hover { background: var(--red); border-color: var(--red); }
+
+        .payment-methods {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 12px 0;
+        }
+        .payment-col {
+            flex: 1 1 200px;
+            min-width: 160px;
+            background: var(--surface2);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .payment-col p { font-weight: 600; color: #fff; margin-bottom: 6px; }
+        .payment-col .dana-number {
+            font-size: 18px;
+            letter-spacing: 1px;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            word-break: break-all;
+        }
+
+        .qris-img-wrap {
+            cursor: pointer;
+            display: inline-block;
+            transition: transform var(--transition);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+        }
+        .qris-img-wrap img { width: 140px; height: auto; display: block; transition: all var(--transition); }
+        .qris-img-wrap.zoomed {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1.9);
+            z-index: 600;
+            border-color: var(--accent);
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+            border-radius: 16px;
+        }
+        .qris-img-wrap.zoomed img { width: 240px; }
+        .qris-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 599;
+            cursor: pointer;
+        }
+        .qris-backdrop.hidden { display: none; }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition);
+            background: var(--surface2);
+            margin: 12px 0;
+        }
+        .upload-area:hover { border-color: var(--accent); background: rgba(124, 92, 252, 0.05); }
+        .upload-area input { display: none; }
+        .upload-preview {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .scan-result {
+            background: var(--surface2);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            margin-top: 10px;
+            text-align: center;
+            border: 1px solid var(--border);
+            display: none;
+        }
+        .scan-result.success { border-color: var(--green); display: block; }
+        .scan-result.fail { border-color: var(--red); display: block; }
+        .scan-result .detected-nominal {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .scan-result.success .detected-nominal { color: var(--green); }
+        .scan-result.fail .detected-nominal { color: var(--red); }
+
+        .login-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .login-container.hidden { display: none; }
+        .login-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+        .login-card .logo-big {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: var(--accent);
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 22px;
+            color: #fff;
+            letter-spacing: -1px;
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+        .login-card input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 10px;
+            outline: none;
+            transition: all var(--transition);
+            letter-spacing: 0.3px;
+        }
+        .login-card input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .login-card .btn { width: 100%; margin-top: 4px; }
+        .create-link { margin-top: 14px; font-size: 12px; color: var(--text2); }
+        .create-link a { color: var(--accent); cursor: pointer; text-decoration: none; font-weight: 600; }
+        .error-msg { color: var(--red); font-size: 12px; margin-bottom: 6px; display: none; }
+        .error-msg.show { display: block; }
+
+        .settings-fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 400;
+            background: var(--bg);
+            overflow-y: auto;
+            padding: 20px;
+            animation: fadeSlideIn 0.3s ease;
+        }
+        .settings-fullscreen.hidden { display: none; }
+        .settings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .settings-header h2 { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: 0.3px; }
+        .back-btn {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+            transition: all var(--transition);
+        }
+        .back-btn:hover { background: var(--border); }
+        .settings-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .settings-section label { display: block; font-weight: 600; font-size: 13px; color: var(--text2); margin-bottom: 6px; letter-spacing: 0.2px; }
+        .settings-section input,
+        .settings-section select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+            letter-spacing: 0.3px;
+            transition: all var(--transition);
+            margin-bottom: 6px;
+        }
+        .settings-section input:focus,
+        .settings-section select:focus { border-color: var(--accent); }
+        .theme-options { display: flex; flex-wrap: wrap; gap: 8px; }
+        .theme-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all var(--transition);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        .theme-dot:hover { transform: scale(1.15); border-color: #fff; }
+        .theme-dot.selected { border-color: #fff; box-shadow: 0 0 20px currentColor; }
+        .profile-pic-wrap {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--surface2);
+            border: 2px solid var(--border);
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            transition: all var(--transition);
+            position: relative;
+        }
+        .profile-pic-wrap:hover { border-color: var(--accent); }
+        .profile-pic-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-pic-wrap .overlay-text {
+            position: absolute;
+            font-size: 10px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2px 6px;
+            border-radius: 8px;
+            pointer-events: none;
+        }
+        .role-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            background: var(--accent);
+            color: #fff;
+        }
+        .role-badge.developer { background: #e74c3c; box-shadow: 0 0 16px rgba(231, 76, 60, 0.4); }
+        .role-badge.owner { background: #f0a500; color: #000; }
+        .role-badge.admin { background: #4d8af0; }
+        .role-badge.member { background: #555; }
+        .role-badge.pemilik { background: #e74c3c; box-shadow: 0 0 16px rgba(231, 76, 60, 0.4); }
+
+        .account-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .account-list-item:last-child { border-bottom: none; }
+        .account-list-item .username { font-weight: 600; color: #fff; }
+        .account-list-item .btn-delete {
+            background: var(--red);
+            color: #fff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .account-list-item .btn-delete:hover { background: #c0392b; }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .tools-grid .card { margin-bottom: 0; }
+
+        @media (max-width: 400px) {
+            .tools-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="loginPage">
+        <div class="login-card">
+            <div class="logo-big">XG</div>
+            <h2 style="color:#fff;margin-bottom:4px;letter-spacing:0.3px;">X-GODO DIGITAL V3</h2>
+            <p class="text-muted mb-2">Masuk ke akun Anda</p>
+            <input type="text" id="loginUsername" placeholder="Username" autocomplete="off">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <div class="error-msg" id="loginError">Username atau password salah</div>
+            <button class="btn" onclick="doLogin()">Masuk</button>
+            <div class="create-link">Belum punya akun? <a onclick="goToCreateAccount()">Buat akun</a></div>
+        </div>
+    </div>
+
+    <div id="mainApp" style="display:none;">
+        <div class="header">
+            <div class="logo-area"><div class="logo-icon">XG</div><span class="store-name">X-GODO DIGITAL V3</span></div>
+            <button class="btn-settings" onclick="openSettings()"><div class="dot-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></button>
+        </div>
+        <section id="home" class="section active">
+            <div class="title">Selamat Datang</div>
+            <div class="card"><h3>Halo, <span id="displayName">User</span></h3><p class="text-muted">Selamat datang di X-GODO DIGITAL V3.</p></div>
+            <div class="card"><h3>Info Penting</h3><p class="text-muted">Pastikan membaca cara order sebelum membeli.</p></div>
+        </section>
+        <section id="produk" class="section">
+            <div class="title">Produk Kami</div><div id="productList"></div>
+            <div class="card" style="margin-top:16px;"><h3>Cara Order</h3><ol style="color:var(--text2);font-size:13px;padding-left:18px;line-height:1.8;"><li>Pilih produk</li><li>Klik beli & bayar</li><li>Upload bukti transfer</li><li>Chat admin</li><li>Tunggu proses</li></ol></div>
+        </section>
+        <section id="tools" class="section">
+            <div class="title">Tools & Aplikasi Gratis</div>
+            <div id="toolsList" class="tools-grid"></div>
+            <p class="text-muted text-center mt-2">Klik download untuk mengunduh aplikasi.</p>
+        </section>
+        <section id="suport" class="section">
+            <div class="title">SUPORT</div>
+            <div class="card"><h3>Dukung Kami</h3><a href="https://sociabuzz.com/soaciabuzzallbotzz/tribe" target="_blank" class="btn btn-sm mt-2">Kunjungi Sociabuzz</a></div>
+        </section>
+        <div class="navbar" id="navbar">
+            <button class="active" data-section="home">Home</button>
+            <button data-section="produk">Produk</button>
+            <button data-section="tools">Tools</button>
+            <button data-section="suport">SUPORT</button>
+        </div>
+    </div>
+
+    <div class="qris-backdrop hidden" id="qrisBackdrop" onclick="closeQrisZoom()"></div>
+    <div class="modal-overlay hidden" id="paymentModal">
+        <div class="modal-panel">
+            <button class="close-btn" onclick="closePayment()">&times;</button>
+            <h2>Pembayaran</h2>
+            <p id="paymentProductName" style="font-weight:700;color:#fff;"></p>
+            <p id="paymentPrice" style="color:var(--gold);font-weight:700;"></p>
+            <div class="payment-methods">
+                <div class="payment-col"><p>DANA</p><span class="dana-number">083140875103</span></div>
+                <div class="payment-col"><p>QRIS</p><div class="qris-img-wrap" id="qrisImgWrap" onclick="toggleQrisZoom(event)"><img src="https://files.catbox.moe/2ijius.jpeg" alt="QRIS"></div></div>
+            </div>
+            <hr style="border-color:var(--border);">
+            <p style="font-weight:600;color:#fff;">Upload Bukti Transfer</p>
+            <div class="upload-area" onclick="document.getElementById('buktiUpload').click()"><div style="font-size:40px;">[ + ]</div><input type="file" id="buktiUpload" accept="image/*" onchange="handleBuktiUpload(event)"></div>
+            <img class="upload-preview" id="uploadPreview">
+            <div class="scan-result" id="scanResult"><p class="text-muted">Hasil Deteksi Nominal:</p><p class="detected-nominal" id="detectedNominal">-</p><p id="scanMsg" class="text-muted"></p></div>
+            <button class="btn btn-block mt-2" id="btnChatAdmin" style="display:none;" onclick="chatAdmin()">Chat Admin Sekarang</button>
+            <button class="btn btn-block btn-outline mt-2" id="btnRescan" style="display:none;" onclick="rescanBukti()">Upload Ulang</button>
+        </div>
+    </div>
+
+    <div class="settings-fullscreen hidden" id="settingsFullscreen">
+        <div class="settings-header"><h2>Pengaturan</h2><button class="back-btn" onclick="closeSettings()">Selesai</button></div>
+        <div class="settings-section"><label>Foto Profil</label><div class="profile-pic-wrap" onclick="document.getElementById('profilePicInput').click()"><img id="settingsProfilePic" style="display:none;"><span class="overlay-text" id="profilePicPlaceholder">Klik ubah</span></div><input type="file" id="profilePicInput" accept="image/*" style="display:none;" onchange="changeProfilePic(event)"></div>
+        <div class="settings-section"><label>Nama Pengguna</label><input type="text" id="settingsDisplayName"><button class="btn btn-sm mt-2" onclick="saveDisplayName()">Simpan Nama</button></div>
+        <div class="settings-section"><label>Ubah Sandi</label><input type="password" id="settingsNewPass"><button class="btn btn-sm mt-2" onclick="changePassword()">Simpan Sandi</button></div>
+        <div class="settings-section"><label>Role Saya</label><span class="role-badge" id="settingsRoleBadge">Member</span></div>
+        <div class="settings-section"><label>Ubah Tema</label><div class="theme-options" id="themeOptions"><div class="theme-dot" style="background:#7c5cfc;" data-theme="default"></div><div class="theme-dot" style="background:#4d8af0;" data-theme="theme-blue"></div><div class="theme-dot" style="background:#2ecc71;" data-theme="theme-green"></div><div class="theme-dot" style="background:#f39c12;" data-theme="theme-orange"></div><div class="theme-dot" style="background:#e74c3c;" data-theme="theme-red"></div><div class="theme-dot" style="background:#e91e90;" data-theme="theme-pink"></div><div class="theme-dot" style="background:#00bcd4;" data-theme="theme-cyan"></div></div></div>
+        <div class="settings-section"><label>Code Voucher</label><input type="text" id="voucherInput"><button class="btn btn-sm mt-2" onclick="applyVoucher()">Gunakan Voucher</button><p id="voucherStatus" class="text-muted"></p></div>
+        <div class="settings-section" id="createAccountSection" style="display:none;"><label>Buat Akun Baru</label><input type="text" id="newAccUsername" placeholder="Username"><input type="password" id="newAccPassword" placeholder="Password"><select id="newAccRole"><option value="member">Member</option><option value="admin">Admin</option><option value="owner">Owner</option></select><button class="btn btn-sm mt-2" onclick="createAccountByRole()">Buat Akun</button><p id="createAccMsg" class="text-muted"></p></div>
+        <div class="settings-section"><label>Akun Terdaftar</label><div id="accountListContainer"></div></div>
+        <div class="settings-section"><button class="btn btn-block" style="background:#e74c3c;" onclick="doLogout()">Keluar</button></div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'xgodo_v3';
+        let appData = {
+            accounts: { 'allsans': { password: '1234', role: 'pemilik', displayName: 'All Sans', profilePic: '' } },
+            currentUser: null, vouchersUsed: [], hasEverPurchased: false, activeVoucher: null,
+            displayName: '', profilePic: '', theme: 'default'
+        };
+        function loadData() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if(raw) { try { appData = JSON.parse(raw); if(!appData.accounts['allsans']) appData.accounts['allsans'] = { password:'1234', role:'pemilik', displayName:'All Sans', profilePic:'' }; else if(appData.accounts['allsans'].password==='1234') appData.accounts['allsans'].role='pemilik'; } catch(e) { resetData(); } }
+            else { resetData(); }
+            saveData();
+        }
+        function resetData() { appData = { accounts: { 'allsans': { password:'1234', role:'pemilik', displayName:'All Sans', profilePic:'' } }, currentUser:null, vouchersUsed:[], hasEverPurchased:false, activeVoucher:null, displayName:'', profilePic:'', theme:'default' }; }
+        function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
+        function getCurrentAccount() { return appData.currentUser ? appData.accounts[appData.currentUser] || null : null; }
+
+        function getSessionKey(u) { return 'session_'+u; }
+        function isSessionValid(u) {
+            const acc = appData.accounts[u];
+            if(!acc || !acc.sessionId) return true;
+            return acc.sessionId === localStorage.getItem(getSessionKey(u));
+        }
+        function setSession(u) {
+            const sid = Date.now()+Math.random();
+            appData.accounts[u].sessionId = sid;
+            localStorage.setItem(getSessionKey(u), sid);
+            saveData();
+        }
+        function clearSession(u) {
+            if(appData.accounts[u]) delete appData.accounts[u].sessionId;
+            localStorage.removeItem(getSessionKey(u));
+            saveData();
+        }
+        function checkCurrentSession() {
+            if(!appData.currentUser) return true;
+            if(!isSessionValid(appData.currentUser)) { alert('Akun sudah login di perangkat lain.'); doLogout(); return false; }
+            return true;
+        }
+
+        const products = [
+            { id:'murid-logo', name:'MURID LOGO', features:['Open Murlog','Design Logo','Jualan Logo','Banyak Bahan'], price1:5000, price2:10000, price1Disc:3500, price2Disc:8500 },
+            { id:'murid-suntik', name:'MURID SUNTIK', features:['Open Mursun','Suntik Sepuasnya','Open Jasun','Dapat Web'], price1:3000, price2:6000, price1Disc:2000, price2Disc:4500 },
+            { id:'murid-nokos', name:'MURID NOKOS', features:['Open Murkos','Jualan Nokos','Simpan Nokos','Gacha Free'], price1:2000, price2:5000, price1Disc:1000, price2Disc:3000 },
+            { id:'murid-bandwa', name:'MURID BAND WA', features:['Band WA Teman','Jasa Band','Band Riper','Open Murband'], price1:4000, price2:8000, price1Disc:2500, price2Disc:6000 },
+            { id:'murid-badak', name:'MURID BADAK', features:['Open Murbadak','Jasa Badakin','Bot All Fitur','Jualan Bahan'], price1:5000, price2:null, price1Disc:3000, price2Disc:null }
+        ];
+        const voucherCodes = ['X-GODO-GOGO','XXX-GODOV3','ALL SANS X GODO'];
+        const toolsData = [
+            { name:'PIXELLAB GREY', url:'https://www.mediafire.com/file/pasrnfw2k8f3t4m/Pixellab+Grey.apk/file' },
+            { name:'PIXELEB FIRE', url:'https://www.mediafire.com/file/sptx160xc33op7o/Pixellab+Fire.apk/file' },
+            { name:'PIXELEB JB MOD', url:'https://www.mediafire.com/file/0cmyrecdrcv1ps1/Pixellab_Mod_JB.apk/file' },
+            { name:'PIXELEB NEON', url:'https://www.mediafire.com/file/rfu7hsdsiqzikwm/Pixellab+Neon.apk/file' },
+            { name:'PIXELEB ROG BLUE', url:'https://www.mediafire.com/file/hor8nogzphze1e2/Pixellab+Rog+Blue.apk/file' },
+            { name:'PIXELEB LIME', url:'https://www.mediafire.com/file/a1fq0l2ok5b5g3q/Pixellab+Lime.apk/file' },
+            { name:'PIXELEB RED', url:'https://www.mediafire.com/file/nbchq2l1pikqvhv/Pixellab+Red.apk/file' },
+            { name:'FAKE NOTIF DANA', url:'https://www.mediafire.com/file/xysm6w0zz3m41ko/Notif_Dana_Prank_%2528SFILE.MOBI%2529_%25281%2529.apk/file' },
+            { name:'FAKE NOTIF GOPAY', url:'https://www.mediafire.com/file/z6b4rf1jgfvqgtc/notifikasi_gopay_%2528SFILE.MOBI%2529_%25281%2529.apk/file' },
+            { name:'FAKE NOTIF OVO', url:'https://www.mediafire.com/file/aackcd0n1y2lwsf/ovo__%2528SFILE.MOBI%2529.apk/file' },
+            { name:'E-KTP', url:'https://www.mediafire.com/file/g71sgpbvwn1dzaj/E-KTP_Simulasi_Bikin_KTP_Elektronik_Sendiri_1.0.1_Apkpure.apk/file' },
+            { name:'MT MANAGER PRO', url:'https://www.mediafire.com/file/fels3jj2hdirlj7/Mt_Manager_%2528BiyuOffc%2529.apk/file' },
+            { name:'APK KENON', url:'https://www.mediafire.com/file/9rxopb6zywgre54/APK_KENON.apk/file' },
+            { name:'APK BEKU PAYMENT', url:'https://www.mediafire.com/file/4vhnw6ghxhvqcb6/beku_payment.apk/file' },
+            { name:'BANINDO ELIT', url:'https://www.mediafire.com/file/j278olstm7iutmc/BANIDO_ELIT.apk/file' },
+            { name:'APK PUSHKONTAK', url:'https://www.mediafire.com/file/nblb38pjap3a2fu/Apk%25E2%2580%25A2Push%25E2%2580%25A2Kontak.apk/file' },
+            { name:'APK TEMP MAIL', url:'https://www.mediafire.com/file/de03ykicvzr1ett/Temp_Mail_Premium.apk/file' },
+            { name:'APK QR NO KTP', url:'https://www.mediafire.com/file/4es7cs7y6cjzale/qris_no_ktp.apk/file' },
+            { name:'APK SUNTIK TIKTOK', url:'https://play.google.com/store/apps/details?id=com.tikfamous.tik.tok.followers.likes.tikfans.reports.free.app' },
+            { name:'GCAM (UNTUK ORKUT)', url:'https://www.mediafire.com/file/p7l0o1osm54r1qs/GalleryCam_1.3.2_Apkpure.apk/file' },
+            { name:'APK GAME PS', url:'https://www.mediafire.com/file/v1pkoc4yckrgcv5/APK_PS_%2528BIYU_STORE%2529.apk/file' },
+            { name:'APK PUSH KONTAK', url:'https://www.mediafire.com/file/n7eczzt2de1zbuh/push_kontak.apk/file' },
+            { name:'8BP MOD', url:'https://www.mediafire.com/file/7y8mahv6ysq2hkx/8_BALL_POOL_MOD_V5.14.3_%2528SafefilekU%2529.apk/file' },
+            { name:'BAND EMAIL', url:'https://www.mediafire.com/file/u1rgn1c0v3aukwf/BANNED_GMAIL.apk/file' },
+            { name:'BAND/UNBAND NUMBER', url:'https://www.mediafire.com/file/dilrmfzd96slrf4/BANNED_%2526_UNBANNED_NUMBER.apk/file' },
+            { name:'KENON VIP', url:'https://www.mediafire.com/file/cbtspr1te7v10qh/kenon_vip.apk/file' },
+            { name:'APK GAME TURBO', url:'https://www.mediafire.com/file/m3ffy3wf3d7tjc3/Game+Turbo+X+Pro+Vip.zip/file' },
+            { name:'ROG APK', url:'https://www.mediafire.com/file/8mervcaw8em29sy/AXGC_v1.2.5-12500-release_2605191804.apk' },
+            { name:'APK AUTO SV', url:'https://www.mediafire.com/file/6ioyvyb7zwsz3z6/Apk_Auto_Sv_%2528Biyu_Offc%2529.apk/file' },
+            { name:'APK CEK BAND', url:'https://www.mediafire.com/file/mhzeoeaxxlht768/cek_ban_by_Biyu_Offc.apk/file' },
+            { name:'KENON VIP', url:'https://www.mediafire.com/file/cbtspr1te7v10qh/kenon_vip.apk/file' },
+            { name:'APK JPM', url:'https://www.mediafire.com/file/9lc76g9tl7nsk24/jpm_deres.apk/file' },
+            { name:'NETFLIX MOD', url:'https://www.mediafire.com/file/d840ahf89aqkpda/Netflix-SV1-Tea-Mod-ModCombo.Com.apk/file' }
+        ];
+
+        let currentPaymentProduct = null, currentPaymentPrice = null, scanAttempts = 0;
+
+        function init() {
+            loadData();
+            document.body.className = appData.theme && appData.theme!=='default' ? appData.theme : '';
+            if(appData.currentUser && appData.accounts[appData.currentUser]) {
+                if(checkCurrentSession()) showMainApp(); else showLoginPage();
+            } else showLoginPage();
+            renderProducts(); renderTools();
+        }
+        function showLoginPage() { document.getElementById('loginPage').classList.remove('hidden'); document.getElementById('mainApp').style.display='none'; }
+        function showMainApp() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('mainApp').style.display='block';
+            updateDisplayName(); updateSettingsProfilePic(); updateRoleBadge();
+            updateCreateAccountVisibility(); updateNavbarVisibility(); switchSection('home');
+        }
+        function doLogin() {
+            const u = document.getElementById('loginUsername').value.trim(), p = document.getElementById('loginPassword').value;
+            const err = document.getElementById('loginError');
+            if(!u||!p) { err.textContent='Isi username & password'; err.classList.add('show'); return; }
+            const acc = appData.accounts[u];
+            if(acc && acc.password===p) {
+                if(!isSessionValid(u)) { err.textContent='Akun sedang login di perangkat lain.'; err.classList.add('show'); return; }
+                appData.currentUser = u; if(!acc.displayName) acc.displayName=u;
+                appData.displayName = acc.displayName || u;
+                setSession(u); saveData(); err.classList.remove('show'); showMainApp();
+            } else { err.textContent='Username atau password salah'; err.classList.add('show'); }
+        }
+        function doLogout() { if(appData.currentUser) clearSession(appData.currentUser); appData.currentUser=null; appData.displayName=''; appData.profilePic=''; appData.activeVoucher=null; saveData(); closeSettings(); showLoginPage(); }
+        function goToCreateAccount() { window.open('https://wa.me/6285789884293','_blank'); }
+        function createAccountByRole() {
+            const acc = getCurrentAccount(); if(!acc) return;
+            if(acc.role!=='pemilik'&&acc.role!=='developer'&&acc.role!=='owner') { document.getElementById('createAccMsg').textContent='Tidak diizinkan.'; return; }
+            const nu = document.getElementById('newAccUsername').value.trim(), np = document.getElementById('newAccPassword').value;
+            if(!nu||!np) { document.getElementById('createAccMsg').textContent='Isi username & password.'; return; }
+            if(appData.accounts[nu]) { document.getElementById('createAccMsg').textContent='Username sudah ada.'; return; }
+            appData.accounts[nu] = { password:np, role:document.getElementById('newAccRole').value, displayName:nu, profilePic:'' };
+            saveData(); document.getElementById('createAccMsg').textContent='Akun '+nu+' berhasil dibuat!';
+            document.getElementById('newAccUsername').value=''; document.getElementById('newAccPassword').value='';
+            refreshAccountList();
+        }
+        function deleteAccount(username) {
+            if(username===appData.currentUser) { alert('Tidak bisa hapus akun sendiri.'); return; }
+            if(confirm('Hapus '+username+'?')) { delete appData.accounts[username]; saveData(); refreshAccountList(); }
+        }
+        function refreshAccountList() {
+            const container = document.getElementById('accountListContainer');
+            const acc = getCurrentAccount(); const canDel = acc && (acc.role==='pemilik'||acc.role==='developer'||acc.role==='owner');
+            let html='';
+            for(const u in appData.accounts) html+=`<div class="account-list-item"><span class="username">${u} (${appData.accounts[u].role})</span>${canDel && u!==appData.currentUser ? `<button class="btn-delete" onclick="deleteAccount('${u}')">Hapus</button>`:''}</div>`;
+            container.innerHTML = html||'<p class="text-muted">Tidak ada akun.</p>';
+        }
+        function updateCreateAccountVisibility() {
+            const acc = getCurrentAccount();
+            document.getElementById('createAccountSection').style.display = (acc && (acc.role==='pemilik'||acc.role==='developer'||acc.role==='owner')) ? 'block' : 'none';
+        }
+        function changePassword() { const np=document.getElementById('settingsNewPass').value.trim(); if(np&&appData.currentUser) { appData.accounts[appData.currentUser].password=np; saveData(); alert('Password diubah.'); } }
+        function updateNavbarVisibility() {
+            const acc = getCurrentAccount(); const toolsBtn = document.querySelector('#navbar button[data-section="tools"]');
+            if(acc && acc.role==='member') { if(toolsBtn) toolsBtn.style.display='none'; document.getElementById('navbar').classList.add('member-nav'); }
+            else { if(toolsBtn) toolsBtn.style.display=''; document.getElementById('navbar').classList.remove('member-nav'); }
+        }
+        function updateDisplayName() { const acc=getCurrentAccount(); const name=acc?(acc.displayName||appData.currentUser):(appData.displayName||'User'); document.getElementById('displayName').textContent=name; document.getElementById('settingsDisplayName').value=name; }
+        function saveDisplayName() { const name=document.getElementById('settingsDisplayName').value.trim(); if(name) { appData.displayName=name; if(appData.currentUser) appData.accounts[appData.currentUser].displayName=name; saveData(); updateDisplayName(); } }
+        function updateRoleBadge() { const acc=getCurrentAccount(); const badge=document.getElementById('settingsRoleBadge'); badge.textContent=acc?acc.role.charAt(0).toUpperCase()+acc.role.slice(1):'Member'; badge.className='role-badge '+(acc?acc.role:'member'); }
+        function updateSettingsProfilePic() { const acc=getCurrentAccount(); const pic=acc?acc.profilePic:appData.profilePic; const img=document.getElementById('settingsProfilePic'); const ph=document.getElementById('profilePicPlaceholder'); if(pic){ img.src=pic; img.style.display='block'; ph.style.display='none'; } else { img.style.display='none'; ph.style.display='block'; } }
+        function changeProfilePic(e) { const file=e.target.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=ev=>{ const b64=ev.target.result; appData.profilePic=b64; if(appData.currentUser) appData.accounts[appData.currentUser].profilePic=b64; saveData(); updateSettingsProfilePic(); }; reader.readAsDataURL(file); }
+        function switchSection(s) { if(s==='tools'&&getCurrentAccount()?.role==='member') s='home'; document.querySelectorAll('.section').forEach(se=>se.classList.remove('active')); const sec=document.getElementById(s); if(sec) sec.classList.add('active'); document.querySelectorAll('#navbar button').forEach(b=>b.classList.remove('active')); const nb=document.querySelector(`#navbar button[data-section="${s}"]`); if(nb) nb.classList.add('active'); closePayment(); closeSettings(); }
+        document.getElementById('navbar').addEventListener('click',e=>{ if(e.target.tagName==='BUTTON') switchSection(e.target.dataset.section); });
+        function openSettings() { if(!checkCurrentSession()) return; updateDisplayName(); updateSettingsProfilePic(); updateRoleBadge(); updateCreateAccountVisibility(); refreshAccountList(); document.getElementById('settingsFullscreen').classList.remove('hidden'); }
+        function closeSettings() { document.getElementById('settingsFullscreen').classList.add('hidden'); }
+        document.getElementById('themeOptions').addEventListener('click',e=>{ const dot=e.target.closest('.theme-dot'); if(dot){ appData.theme=dot.dataset.theme; saveData(); location.reload(); } });
+        function applyVoucher() {
+            const code=document.getElementById('voucherInput').value.trim().toUpperCase(); const st=document.getElementById('voucherStatus');
+            if(!code) { st.textContent='Masukkan kode.'; return; } if(!voucherCodes.includes(code)) { st.textContent='Kode tidak valid.'; return; }
+            if(appData.vouchersUsed.includes(code)) { st.textContent='Sudah digunakan.'; return; } if(!appData.hasEverPurchased) { st.textContent='Harus pernah beli.'; return; }
+            appData.activeVoucher=code; appData.vouchersUsed.push(code); saveData(); st.textContent='Voucher aktif!'; st.style.color='#2ecc71'; renderProducts();
+        }
+        function getDiscountedPrice(p) { return appData.activeVoucher&&appData.vouchersUsed.includes(appData.activeVoucher) ? {price1:p.price1Disc,price2:p.price2Disc,isDiscounted:true} : {price1:p.price1,price2:p.price2,isDiscounted:false}; }
+        function renderProducts() { const c=document.getElementById('productList'); c.innerHTML=products.map(p=>{ const pr=getDiscountedPrice(p); return `<div class="card"><h3>${p.name}</h3><ul class="features">${p.features.map(f=>'<li>'+f+'</li>').join('')}</ul><span class="price-tag">Rp ${pr.price1.toLocaleString()}${p.price2!==null?' / Rp '+pr.price2.toLocaleString():''}</span>${pr.isDiscounted?' <span class="discount-badge">VOUCHER</span>':''}<div class="gap-2 mt-2"><button class="btn btn-sm" onclick="buyProduct('${p.id}','price1')">Beli Rp ${pr.price1.toLocaleString()}</button>${p.price2!==null?`<button class="btn btn-sm btn-outline" onclick="buyProduct('${p.id}','price2')">Beli Rp ${pr.price2.toLocaleString()}</button>`:''}</div></div>`; }).join(''); }
+        function renderTools() { document.getElementById('toolsList').innerHTML = toolsData.map(t=>`<div class="card"><h3>${t.name}</h3><a href="${t.url}" target="_blank" class="btn btn-sm">DOWNLOAD</a></div>`).join(''); }
+        function buyProduct(pid,key) { const p=products.find(x=>x.id===pid); if(!p) return; const pr=getDiscountedPrice(p); currentPaymentProduct=p; currentPaymentPrice=key==='price1'?pr.price1:pr.price2; document.getElementById('paymentProductName').textContent='Produk: '+p.name; document.getElementById('paymentPrice').textContent='Total: Rp '+currentPaymentPrice.toLocaleString(); document.getElementById('paymentModal').classList.remove('hidden'); resetScanUI(); }
+        function closePayment() { document.getElementById('paymentModal').classList.add('hidden'); closeQrisZoom(); currentPaymentProduct=null; currentPaymentPrice=null; }
+        function resetScanUI() { document.getElementById('scanResult').className='scan-result'; document.getElementById('scanResult').style.display='none'; document.getElementById('detectedNominal').textContent='-'; document.getElementById('btnChatAdmin').style.display='none'; document.getElementById('btnRescan').style.display='none'; document.getElementById('uploadPreview').style.display='none'; }
+        function toggleQrisZoom(e) { e.stopPropagation(); const w=document.getElementById('qrisImgWrap'); const bd=document.getElementById('qrisBackdrop'); if(w.classList.contains('zoomed')) { w.classList.remove('zoomed'); bd.classList.add('hidden'); } else { w.classList.add('zoomed'); bd.classList.remove('hidden'); } }
+        function closeQrisZoom() { document.getElementById('qrisImgWrap').classList.remove('zoomed'); document.getElementById('qrisBackdrop').classList.add('hidden'); }
+        document.getElementById('qrisBackdrop').addEventListener('click',closeQrisZoom);
+        function handleBuktiUpload(e) { const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=ev=>{ document.getElementById('uploadPreview').src=ev.target.result; document.getElementById('uploadPreview').style.display='block'; simulateScan(); }; r.readAsDataURL(f); }
+        function simulateScan() {
+            const sr=document.getElementById('scanResult'); sr.className='scan-result'; sr.style.display='block';
+            document.getElementById('detectedNominal').textContent='Memindai...'; document.getElementById('btnChatAdmin').style.display='none'; document.getElementById('btnRescan').style.display='none';
+            scanAttempts++;
+            setTimeout(()=>{
+                if(!currentPaymentPrice) return;
+                const correct = scanAttempts>=3 ? true : Math.random()<0.7;
+                const det = correct ? currentPaymentPrice : (()=>{ let off=[500,1000,1500,2000,-500,-1000]; let v=currentPaymentPrice+off[Math.floor(Math.random()*off.length)]; return v===currentPaymentPrice?currentPaymentPrice+1000:Math.max(500,v); })();
+                document.getElementById('detectedNominal').textContent='Rp '+det.toLocaleString();
+                if(det===currentPaymentPrice) {
+                    sr.className='scan-result success'; document.getElementById('scanMsg').textContent='Nominal sesuai!';
+                    document.getElementById('btnChatAdmin').style.display='block'; document.getElementById('btnRescan').style.display='none';
+                    if(!appData.hasEverPurchased) { appData.hasEverPurchased=true; saveData(); }
+                } else {
+                    sr.className='scan-result fail'; document.getElementById('scanMsg').textContent='Nominal tidak sesuai. Upload ulang.';
+                    document.getElementById('btnChatAdmin').style.display='none'; document.getElementById('btnRescan').style.display='block';
+                }
+            },2000);
+        }
+        function rescanBukti() { document.getElementById('buktiUpload').value=''; document.getElementById('uploadPreview').style.display='none'; resetScanUI(); }
+        function chatAdmin() {
+            if(!checkCurrentSession()) return;
+            const msg = `HALO ADMIN!!%0A%0APERKENALKAN SAYA YANG SUDAH MEMBELI PRODUK ANDA%0ANAMA       : ${appData.currentUser}%0APRODUK   : ${currentPaymentProduct.name}%0ANOMINAL : Rp ${currentPaymentPrice.toLocaleString()}%0AVOUCHER : ${appData.activeVoucher||'Tidak ada'}%0A%0AKARNA INI SAYA SUDAH MEMBAYAR PRODUK TERSEBUT, DAN TOLONG CEPAT DI PROSES!!%F0%9F%99%8F`;
+            window.open('https://wa.me/6285789884293?text='+msg,'_blank');
+            if(appData.activeVoucher) { appData.activeVoucher=null; saveData(); renderProducts(); }
+            closePayment();
+        }
+        init();
+    </script>
+</body>
+</html>
